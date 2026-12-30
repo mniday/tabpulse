@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "TabPulse 标签管家 — 智能待清理分类 & AI / MCP 标签助手"
+  },
+  "extDescription": {
+    "message": "追踪标签上次打开时间，超期自动归入待清理组分类审阅（看一眼不刷时间），支持整窗快照、跨窗秒搜、AI/MCP 审批操控与 7 天多步独立撤销。"
+  },
+  "actionTitle": {
+    "message": "打开 TabPulse 标签管家侧边栏 (Alt+Shift+T)"
+  },
+  "cmdOpenPanel": {
+    "message": "打开 / 切换 TabPulse 侧边栏"
+  },
+  "cmdQuickSearch": {
+    "message": "唤起侧边栏并聚焦跨窗口标签秒搜框"
+  },
+  "cmdSweepStale": {
+    "message": "立即归拢当前窗口的超期散落标签"
+  }
+}

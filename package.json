@@ -1,0 +1,43 @@
+{
+  "name": "tabpulse-mcp",
+  "version": "2.0.2",
+  "description": "TabPulse — Smart Tab Quarantine, Categorized Review, Window Snapshots, Human-Approved AI Agent & MCP Server for Google Chrome and Microsoft Edge.",
+  "license": "SEE LICENSE IN LICENSE",
+  "homepage": "https://github.com/mniday/tabpulse#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mniday/tabpulse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/mniday/tabpulse/issues"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "bin": {
+    "tabpulse-mcp": "./mcp-server/tabpulse-mcp-server.mjs"
+  },
+  "files": [
+    "mcp-server/",
+    "src/shared/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE",
+    "NOTICE"
+  ],
+  "scripts": {
+    "test": "node --test tests/tracker-and-lock.test.mjs tests/clustering.test.mjs tests/dedupe-and-rules.test.mjs tests/ai-mcp-and-memory.test.mjs tests/v13-markdown-question-undo.test.mjs tests/v20-opensource-features.test.mjs",
+    "pack": "node scripts/pack-extension.mjs"
+  },
+  "keywords": [
+    "chrome-extension",
+    "edge-extension",
+    "tab-manager",
+    "tab-groups",
+    "mcp",
+    "model-context-protocol",
+    "ai-agent",
+    "manifest-v3"
+  ]
+}

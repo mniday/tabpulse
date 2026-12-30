@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="warm-paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TabPulse 标签管家</title>
+  <link rel="stylesheet" href="../styles/themes.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+</head>
+<body>
+  <div class="sp-shell">
+    <!-- 顶部品牌栏与快捷换肤/归拢/设置按钮 -->
+    <header class="sp-topbar">
+      <div class="brand-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 6a2 2 0 0 1 2-2h5l2 2h5a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/>
+          <path d="M9.5 10h5M10.5 10l3 5M13.5 10l-3 5M9.5 15h5"/>
+        </svg>
+        <span id="brandNameText">TabPulse 标签管家</span>
+      </div>
+      <div class="top-actions">
+        <button id="btnSweepNow" class="icon-btn" title="立即扫描超期散落标签并归入待清理组 (Alt+Shift+S)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>
+          </svg>
+          <span id="btnSweepLabel">归拢</span>
+        </button>
+        <button id="btnCycleTheme" class="icon-btn" title="一键切换主题皮肤（温润纸感 / 极客暗黑 / Fluent 亮色）">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"/>
+            <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" fill-opacity="0.18"/>
+          </svg>
+          <span id="themeLabelShort">纸感</span>
+        </button>
+        <button id="btnToggleLang" class="icon-btn" title="切换中英文界面 / Switch UI Language">
+          <span id="langToggleShort">EN</span>
+        </button>
+        <button id="btnOpenSettings" class="icon-btn" title="打开规则、快捷键与 AI 设置中心">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 方案三标志性实体文件夹页签栏 (4 页签：待清理 / 归类 / AI操控 / 暂存箱) -->
+    <nav class="folder-tabs" role="tablist">
+      <button class="folder-tab active" data-tab="review" role="tab" aria-selected="true">
+        <span id="tabLabelReview">待清理</span>
+        <span id="badgeStaleCount" class="tab-count-pill">0</span>
+      </button>
+      <button class="folder-tab" data-tab="cluster" role="tab" aria-selected="false">
+        <span id="tabLabelCluster">归类</span>
+        <span id="badgeClusterCount" class="tab-count-pill neutral">0</span>
+      </button>
+      <button class="folder-tab" data-tab="ai" role="tab" aria-selected="false">
+        <span id="tabLabelAi">AI操控</span>
+        <span id="badgeAiCount" class="tab-count-pill neutral" style="display:none;">0</span>
+      </button>
+      <button class="folder-tab" data-tab="stash" role="tab" aria-selected="false">
+        <span id="tabLabelStash">暂存箱</span>
+        <span id="badgeStashCount" class="tab-count-pill neutral">0</span>
+      </button>
+    </nav>
+
+    <!-- 主纸张工作台 -->
+    <main class="paper-workspace">
+      <!-- ==================== 页签 1：待清理审阅台 ==================== -->
+      <section id="pane-review" class="tab-pane active" role="tabpanel" tabindex="-1" style="outline:none;">
+        <div class="telemetry-strip">
+          <div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">
+            <button id="btnToggleMemoryMode" class="mini-btn" title="点击切换待清理标签驻留策略：保留在内存中（默认，秒切不重载） / 释放内存写到磁盘缓存休眠">
+              🟢 驻留: 保留在内存
+            </button>
+            <button id="btnFlushDiskNow" class="mini-btn" style="display:none;" title="手动将当前待清理组内网页写入磁盘缓存并释放内存">
+              💾 立即释内存
+            </button>
+            <span id="ramSummaryText" style="font-size:11px;"></span>
+          </div>
+          <span id="lockPeekHintPill" class="lock-pill" title="在审阅台点击查看网页时，原闲置时长将被锁定不刷新，直到你点击“留着用”">
+            🔒 看一眼不刷新时间
+          </span>
+        </div>
+
+        <div class="pane-scroll" id="reviewScrollContainer">
+          <button
+            id="btnFileAccessPrompt"
+            type="button"
+            class="cluster-card"
+            data-action="open-ext-file-access"
+            style="display:none; width:100%; text-align:left; padding:7px 10px; background:var(--bg-card-muted); border-color:var(--accent-warn, #D89B32); color:var(--text-primary); font-size:11.5px; font-weight:600; cursor:pointer; line-height:1.35;"
+          ></button>
+          <div id="reviewEmptySlot" style="display:none;"></div>
+          <div id="reviewFlashcardSlot"></div>
+          <div id="reviewListWrap" style="display:none; flex-direction:column; gap:8px;">
+            <div id="reviewListHeaderSlot"></div>
+            <div id="reviewCategoriesBox" style="display:none; flex-direction:column; gap:9px;"></div>
+            <div id="reviewRowsBox" class="tab-list-card" style="display:none;"></div>
+          </div>
+        </div>
+
+        <footer class="pane-footer" id="reviewFooter">
+          <button id="btnBatchKeepSelected" class="icon-btn" title="将已勾选（或全部）标签移出待清理组并刷新时间保留">
+            ↩ 留用
+          </button>
+          <button id="btnBatchStashSelected" class="icon-btn" title="将已勾选标签存入暂存箱并关闭">
+            📎 暂存
+          </button>
+          <button id="btnBatchCloseSelected" class="tactile-btn btn-danger" style="flex:1">
+            🧹 批量关闭已选 (0)
+          </button>
+        </footer>
+      </section>
+
+      <!-- ==================== 页签 2：全部标签与相似归类 ==================== -->
+      <section id="pane-cluster" class="tab-pane" role="tabpanel">
+        <div class="pane-scroll">
+          <div class="search-toolbar">
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+              </svg>
+              <input id="inputTabSearch" type="search" class="search-input" placeholder="搜索全部标签标题、域名或分组..." />
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button id="btnAiCluster" class="tactile-btn btn-ai" style="flex:1;">
+                ✨ AI 主题整理
+              </button>
+              <button id="btnLocalRefresh" class="tactile-btn" style="flex:1;">
+                ⚡ 本地归类刷新
+              </button>
+            </div>
+          </div>
+
+          <div id="clusterContentContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 页签 3：🤖 仿 Chrome Gemini 极简 AI 对话舞台 + 二级历史/撤销页 ==================== -->
+      <section id="pane-ai" class="tab-pane" role="tabpanel">
+        <!-- 一级主舞台：极简对话与悬浮输入舱 -->
+        <div id="aiPrimaryView" class="ai-primary-view">
+          <div class="ai-stage-topbar">
+            <div id="aiStageLeftSlot" style="display:flex; align-items:center; gap:5px; min-width:0;">
+              <span style="font-size:11.8px; font-weight:700; color:var(--text-secondary); white-space:nowrap;">✦ AI 标签管家</span>
+            </div>
+            <div class="ai-stage-topbar-right">
+              <button id="btnOpenUndoView" type="button" class="ai-nav-pill" title="打开可撤销操作账本（二级页面）">
+                <span>↩ 撤销</span>
+                <span id="aiUndoCountPill" class="pill-count" style="display:none;">0</span>
+              </button>
+              <button id="btnOpenHistoryView" type="button" class="ai-nav-pill" title="查看历史 AI 检索与对话记录（二级页面）">
+                <span>🕒 历史</span>
+              </button>
+              <button id="mcpStatusBadge" type="button" class="ai-nav-pill" title="按需连接/断开本地外部 MCP 服务 (127.0.0.1:17321)">
+                🔌 MCP
+              </button>
+            </div>
+          </div>
+
+          <div id="aiCanvasScroll" class="ai-canvas-scroll">
+            <!-- 当前对话轮次气泡 / 提问卡 / 待审批方案卡片 -->
+            <div id="aiActiveStreamContainer" style="display:flex; flex-direction:column; gap:10px;"></div>
+
+            <!-- 空闲时靠底悬浮的快捷指令气泡（仿图 4 Gemini 样式） -->
+            <div id="aiSuggestionsStack" class="ai-suggestions-stack">
+              <button type="button" class="ai-suggestion-bubble" data-quick-prompt="帮我看看有哪些重复或长期未看的页面，先问我怎么处理再生成清理方案">
+                帮我看看有哪些重复或闲置很久的网页，先问我怎么处理
+              </button>
+              <button type="button" class="ai-suggestion-bubble" data-quick-prompt="把待清理的 AWS 相关网页以及全部标签页里不管在不在其他组只要是 AWS 相关的网页都新建一个 AWS 组放到里面">
+                把所有分组和待清理里的 AWS 相关网页提取出来新建一个组
+              </button>
+              <button type="button" class="ai-suggestion-bubble" data-quick-prompt="我想保留某一个常用网页持久化不进待清理，也不用新建标签组，先列出候选问我选哪个">
+                保留单个常用网页永久免清理（不建组），先问我选哪一个
+              </button>
+            </div>
+          </div>
+
+          <!-- 底部圆角悬浮输入舱（仿图 4 Chrome Gemini 输入框） -->
+          <div class="ai-composer-dock-wrap">
+            <div class="ai-composer-dock">
+              <div class="ai-dock-context-bar">
+                <div id="aiWindowContextText" class="ai-dock-context-text">
+                  <span>🗂 正在共享当前窗口全部标签页上下文</span>
+                </div>
+              </div>
+
+              <textarea
+                id="txtAiCommand"
+                rows="1"
+                class="ai-dock-textarea"
+                placeholder="输入标签管理指令，细节不确定时会先提问…"
+              ></textarea>
+
+              <div class="ai-dock-bottom-bar">
+                <button id="btnToggleAiPrompts" type="button" class="ai-dock-plus-btn" title="显示快捷指令气泡 / 开启新对话">
+                  +
+                </button>
+                <div class="ai-dock-right-controls">
+                  <button id="aiModelStatusText" type="button" class="ai-model-selector-pill" title="点击配置 AI 模型与思考强度">
+                    模型设置 ▾
+                  </button>
+                  <button id="btnSendAiCommand" type="button" class="ai-dock-send-btn" title="发送指令 (Ctrl + Enter)">
+                    ↑
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 二级页面：可撤销操作账本 / 历史对话记录（点击返回回到极简对话主舞台） -->
+        <div id="aiSecondaryView" class="ai-secondary-view" style="display:none;">
+          <div id="aiSubviewHeader" class="ai-subview-header"></div>
+          <div id="aiSubviewBody" class="pane-scroll"></div>
+        </div>
+      </section>
+
+      <!-- ==================== 页签 4：暂存箱、噪音快筛与整窗会话快照 ==================== -->
+      <section id="pane-stash" class="tab-pane" role="tabpanel">
+        <div class="telemetry-strip" style="justify-content:space-between;">
+          <div class="view-mode-switch" role="group" aria-label="暂存与整窗快照切换">
+            <button id="btnStashSubLinks" type="button" class="view-mode-pill active" data-action="set-stash-submode" data-submode="links">
+              📎 单页暂存 (0)
+            </button>
+            <button id="btnStashSubSnapshots" type="button" class="view-mode-pill" data-action="set-stash-submode" data-submode="snapshots">
+              📸 整窗快照 (0)
+            </button>
+          </div>
+          <button id="btnCopyStashMd" type="button" class="mini-btn" title="将当前暂存网页复制为标准 Markdown 链接清单">
+            📋 复制 MD
+          </button>
+        </div>
+
+        <div class="pane-scroll">
+          <!-- 子视图 A：单页暂存与噪音快扫 -->
+          <div id="stashLinksSubView" style="display:flex; flex-direction:column; gap:10px;">
+            <div id="stickyNoiseContainer"></div>
+
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+              </svg>
+              <input id="inputStashSearch" type="search" class="search-input" placeholder="搜索稍后再看暂存夹..." />
+            </div>
+
+            <div id="stashListContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+
+          <!-- 子视图 B：整窗会话快照备份与一键新窗口还原 -->
+          <div id="stashSnapshotsSubView" style="display:none; flex-direction:column; gap:10px;">
+            <div class="cluster-card">
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                <input
+                  id="inputSnapshotName"
+                  type="text"
+                  class="search-input"
+                  style="flex:1; min-width:140px; padding-left:10px;"
+                  placeholder="可选快照备注名（如：周五下班前工作区）"
+                />
+                <button id="btnCreateWindowSnapshot" type="button" class="tactile-btn btn-primary">
+                  📸 备份当前整窗快照
+                </button>
+              </div>
+            </div>
+            <div id="windowSnapshotsContainer" style="display:flex; flex-direction:column; gap:8px;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toastBanner" class="toast-banner"></div>
+  <script type="module" src="./sidepanel.js"></script>
+</body>
+</html>

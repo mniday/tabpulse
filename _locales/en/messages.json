@@ -1,0 +1,20 @@
+{
+  "extName": {
+    "message": "TabPulse — Smart Tab Quarantine, AI Agent & MCP Manager"
+  },
+  "extDescription": {
+    "message": "Track tab idle time, auto-quarantine & categorize stale tabs without resetting timers on peek, with Window Snapshots, AI/MCP human-approved control & 7-day undo."
+  },
+  "actionTitle": {
+    "message": "Open TabPulse Side Panel (Alt+Shift+T)"
+  },
+  "cmdOpenPanel": {
+    "message": "Open or toggle TabPulse Side Panel"
+  },
+  "cmdQuickSearch": {
+    "message": "Open Side Panel and focus cross-window tab search"
+  },
+  "cmdSweepStale": {
+    "message": "Sweep overdue loose tabs into Quarantine now"
+  }
+}

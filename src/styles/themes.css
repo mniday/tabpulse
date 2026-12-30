@@ -1,0 +1,164 @@
+/**
+ * TabPulse 标签管家 - 三主题 Design Tokens
+ * 默认主题: warm-paper (方案三：温润卡片层次轻手绘/纸感风)
+ * 可一键切换: geek-dark (方案二：极客高密度暗黑仪表盘风) / fluent-light (方案一：Edge 原生清爽亮色风)
+ */
+
+:root,
+[data-theme="warm-paper"] {
+  --bg-app: #F6F1E7;
+  --bg-paper-sheet: #FBF8F1;
+  --bg-card: #FFFDF8;
+  --bg-card-stack: #EAE2D2;
+  --bg-card-muted: #F1EADF;
+  --bg-sticky: #FBF0C9;
+  --bg-sticky-border: #C9A959;
+  --bg-tab-inactive: #E7DFCF;
+  --bg-input: #FFFDF9;
+  --bg-hover: #F3ECE0;
+
+  --text-primary: #26221E;
+  --text-secondary: #575047;
+  --text-muted: #786F63;
+  --text-on-accent: #FFFDF9;
+
+  --border-ink: #2D2A26;
+  --border-subtle: #C8BEA9;
+  --border-width: 1.5px;
+  --radius-card: 10px;
+  --radius-pill: 7px;
+  --radius-tab: 10px;
+
+  --shadow-card: 2px 3px 0px #D2C6B0;
+  --shadow-card-strong: 3px 4px 0px #2D2A26;
+  --shadow-btn: 1.5px 2px 0px #2D2A26;
+  --shadow-btn-active: 0px 0px 0px #2D2A26;
+
+  /* 暖棕焦糖与羊皮纸墨色系（彻底去除违和冷蓝与艳紫） */
+  --accent-primary: #8C5832;
+  --accent-primary-soft: #EFE5D5;
+  --accent-danger: #C95B42;
+  --accent-danger-soft: #F9E5DF;
+  --accent-keep: #4E7D63;
+  --accent-keep-soft: #E1EFE6;
+  --accent-warn: #C6882C;
+  --accent-warn-soft: #F9EED7;
+  --accent-ai: #6E4F3A;
+  --accent-ai-soft: #EDE3D5;
+
+  /* 闲置时长冷暖热力色条 */
+  --heat-fresh: #5E8C71;
+  --heat-warm: #E2A84B;
+  --heat-stale: #DF813B;
+  --heat-cold: #D96B52;
+
+  --keycap-bg: rgba(45, 42, 38, 0.09);
+  --keycap-border: rgba(45, 42, 38, 0.35);
+  --font-sans: "Segoe UI Variable Text", "Microsoft YaHei UI", "PingFang SC", system-ui, -apple-system, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  --row-padding-y: 8px;
+}
+
+[data-theme="geek-dark"] {
+  --bg-app: #0D1117;
+  --bg-paper-sheet: #131822;
+  --bg-card: #181E2B;
+  --bg-card-stack: #10151F;
+  --bg-card-muted: #1E2536;
+  --bg-sticky: #242117;
+  --bg-sticky-border: #856823;
+  --bg-tab-inactive: #11151E;
+  --bg-input: #0F141D;
+  --bg-hover: #21293B;
+
+  --text-primary: #E6EDF3;
+  --text-secondary: #9BA7B8;
+  --text-muted: #6A7688;
+  --text-on-accent: #FFFFFF;
+
+  --border-ink: #2D364A;
+  --border-subtle: #232B3B;
+  --border-width: 1px;
+  --radius-card: 8px;
+  --radius-pill: 5px;
+  --radius-tab: 7px;
+
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-card-strong: 0 4px 14px rgba(0, 0, 0, 0.5);
+  --shadow-btn: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-btn-active: none;
+
+  --accent-primary: #3B82F6;
+  --accent-primary-soft: rgba(59, 130, 246, 0.16);
+  --accent-danger: #F43F5E;
+  --accent-danger-soft: rgba(244, 63, 94, 0.16);
+  --accent-keep: #10B981;
+  --accent-keep-soft: rgba(16, 185, 129, 0.16);
+  --accent-warn: #FBBF24;
+  --accent-warn-soft: rgba(251, 191, 36, 0.15);
+  --accent-ai: #A78BFA;
+  --accent-ai-soft: rgba(167, 139, 250, 0.16);
+
+  --heat-fresh: #22D3EE;
+  --heat-warm: #FBBF24;
+  --heat-stale: #FB923C;
+  --heat-cold: #F43F5E;
+
+  --keycap-bg: rgba(255, 255, 255, 0.1);
+  --keycap-border: rgba(255, 255, 255, 0.25);
+  --font-sans: "Segoe UI Variable Text", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  --row-padding-y: 6px;
+}
+
+[data-theme="fluent-light"] {
+  --bg-app: #F3F5F8;
+  --bg-paper-sheet: #F9FAFC;
+  --bg-card: #FFFFFF;
+  --bg-card-stack: #EDF1F6;
+  --bg-card-muted: #F1F4F8;
+  --bg-sticky: #FFF8E6;
+  --bg-sticky-border: #F5C76B;
+  --bg-tab-inactive: #E8ECF2;
+  --bg-input: #FFFFFF;
+  --bg-hover: #EEF3FA;
+
+  --text-primary: #1A202C;
+  --text-secondary: #4A5568;
+  --text-muted: #718096;
+  --text-on-accent: #FFFFFF;
+
+  --border-ink: #D6DEE8;
+  --border-subtle: #E4E9F0;
+  --border-width: 1px;
+  --radius-card: 10px;
+  --radius-pill: 999px;
+  --radius-tab: 8px;
+
+  --shadow-card: 0 1px 4px rgba(15, 23, 42, 0.06);
+  --shadow-card-strong: 0 4px 12px rgba(15, 23, 42, 0.09);
+  --shadow-btn: 0 1px 2px rgba(15, 23, 42, 0.07);
+  --shadow-btn-active: none;
+
+  --accent-primary: #0F6CBD;
+  --accent-primary-soft: #E6F1FB;
+  --accent-danger: #D13438;
+  --accent-danger-soft: #FDECEC;
+  --accent-keep: #107C41;
+  --accent-keep-soft: #E6F4EC;
+  --accent-warn: #D97706;
+  --accent-warn-soft: #FEF3C7;
+  --accent-ai: #6B46C1;
+  --accent-ai-soft: #F3EFFE;
+
+  --heat-fresh: #10B981;
+  --heat-warm: #F59E0B;
+  --heat-stale: #EA580C;
+  --heat-cold: #DC2626;
+
+  --keycap-bg: rgba(15, 23, 42, 0.06);
+  --keycap-border: rgba(15, 23, 42, 0.2);
+  --font-sans: "Segoe UI Variable Text", "Microsoft YaHei UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", "Consolas", ui-monospace, monospace;
+  --row-padding-y: 8px;
+}

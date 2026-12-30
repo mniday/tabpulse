@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="warm-paper">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="optPageTitle">TabPulse 标签管家 · 规则与 AI / MCP 设置中心</title>
+  <link rel="stylesheet" href="../styles/themes.css" />
+  <link rel="stylesheet" href="../styles/components.css" />
+  <style>
+    .opt-page {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 26px 24px 52px;
+    }
+
+    .opt-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: var(--border-width) solid var(--border-ink);
+    }
+
+    .opt-title-group h1 {
+      margin: 0;
+      font-size: 21px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .opt-title-group p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .theme-cards {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .theme-pick-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: var(--border-width) solid var(--border-ink);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-btn);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+
+    .theme-pick-btn.selected {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+    }
+
+    .swatch-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.35);
+    }
+
+    .opt-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 1.05fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .opt-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .desk-card {
+      background: var(--bg-card);
+      border: var(--border-width) solid var(--border-ink);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-card);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .desk-card h2 {
+      margin: 0;
+      font-size: 15.5px;
+      padding-bottom: 9px;
+      border-bottom: 1px dashed var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+    }
+
+    .field-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 12px;
+    }
+
+    @media (max-width: 540px) {
+      .opt-page {
+        padding: 16px 14px 40px;
+      }
+      .desk-card {
+        padding: 14px 15px;
+      }
+      .field-row {
+        flex-wrap: wrap;
+      }
+      .rule-item-row {
+        grid-template-columns: 1fr auto;
+      }
+    }
+
+    .field-label {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .field-label strong {
+      font-size: 13.5px;
+    }
+
+    .field-label span {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .text-input,
+    .num-input,
+    .select-input {
+      height: 34px;
+      padding: 0 10px;
+      border-radius: 7px;
+      border: var(--border-width) solid var(--border-ink);
+      background: var(--bg-input);
+      font-size: 13px;
+      outline: none;
+    }
+
+    .num-input {
+      width: 86px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-weight: 700;
+    }
+
+    .text-input.full,
+    .select-input.full {
+      width: 100%;
+    }
+
+    .switch-toggle {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent-keep);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .color-dots-row {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .color-choice {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .color-choice.active {
+      border-color: var(--text-primary);
+      transform: scale(1.12);
+    }
+
+    .rules-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rule-item-row {
+      display: grid;
+      grid-template-columns: 1.15fr auto 0.9fr auto;
+      gap: 6px;
+      align-items: center;
+      padding: 7px 8px;
+      border-radius: 8px;
+      background: var(--bg-card-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .preset-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .status-box {
+      padding: 8px 11px;
+      border-radius: 7px;
+      font-size: 12px;
+      background: var(--bg-card-muted);
+      border: 1px solid var(--border-subtle);
+      display: none;
+    }
+
+    .status-box.show {
+      display: block;
+    }
+
+    /* 模型列表检索选择抽屉（既可列表点击写入，也可上方自由手动输入） */
+    .model-picker-drawer {
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      background: var(--bg-card-muted);
+      padding: 8px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .model-picker-drawer.open {
+      display: flex;
+    }
+
+    .model-chips-scroll {
+      max-height: 165px;
+      overflow-y: auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .model-id-chip {
+      padding: 4px 9px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      cursor: pointer;
+    }
+
+    .model-id-chip:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .model-id-chip.active {
+      background: var(--accent-primary);
+      color: var(--text-on-accent);
+      border-color: var(--accent-primary);
+      font-weight: 700;
+    }
+
+    .mcp-code-pre {
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-card-muted);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      overflow-x: auto;
+      white-space: pre;
+      color: var(--text-primary);
+    }
+  </style>
+</head>
+<body>
+  <div class="opt-page">
+    <header class="opt-header">
+      <div class="opt-title-group">
+        <h1>
+          <span data-i18n="optPageTitle">🗂 TabPulse 标签管家 · 规则与 AI / MCP 设置中心</span>
+        </h1>
+        <p data-i18n="optPageSubtitle">支持可选内存/磁盘驻留策略、自动获取模型列表、自定义高思考强度，以及面向外部 AI 的标准 MCP 工具服务。</p>
+      </div>
+
+      <div class="theme-cards" id="themePickerGroup">
+        <select id="selUiLanguage" class="select-input" style="height:32px; font-size:12.5px; font-weight:600;" data-i18n-title="btnLangTitle" title="界面显示语言 / UI Language">
+          <option value="auto" data-i18n="optLangAuto">🌐 语言: 自动 (Auto)</option>
+          <option value="zh-CN">简体中文</option>
+          <option value="en">English</option>
+        </select>
+        <button class="theme-pick-btn selected" data-theme-pick="warm-paper">
+          <span class="swatch-dot" style="background:#F6F1E7"></span>
+          <span data-i18n="optThemeWarm">温润纸感（默认）</span>
+        </button>
+        <button class="theme-pick-btn" data-theme-pick="geek-dark">
+          <span class="swatch-dot" style="background:#0D1117"></span>
+          <span data-i18n="optThemeDark">极客暗黑</span>
+        </button>
+        <button class="theme-pick-btn" data-theme-pick="fluent-light">
+          <span class="swatch-dot" style="background:#0F6CBD"></span>
+          <span data-i18n="optThemeLight">Fluent 亮色</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="opt-grid">
+      <!-- 左栏：闲置判定与待清理内存驻留策略 + 域名自动归队规则 -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <section class="desk-card">
+          <h2 data-i18n="optSecIdleTitle">⏱ 闲置判定与待清理驻留策略</h2>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optNormalHoursTitle">普通未分组页闲置阈值（小时）</strong>
+              <span data-i18n="optNormalHoursDesc">超过该时长未点开的散落网页自动移入待清理组</span>
+            </div>
+            <input id="numNormalHours" type="number" min="0.5" max="720" step="0.5" class="num-input" value="24" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optSearchHoursTitle">搜索引擎结果页短周期（小时）</strong>
+              <span data-i18n="optSearchHoursDesc">Google / Bing / 百度 / 知乎 / GitHub 等一次性搜索结果页</span>
+            </div>
+            <input id="numSearchHours" type="number" min="0.2" max="168" step="0.5" class="num-input" value="2" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optUndoDaysTitle">↩ 操作撤销账本保留上限（天）</strong>
+              <span data-i18n="optUndoDaysDesc">默认保留最近 7 天内的每一次 AI 与手动操作快照，随时可按次独立撤销恢复</span>
+            </div>
+            <input id="numUndoRetentionDays" type="number" min="1" max="365" step="1" class="num-input" value="7" />
+          </div>
+
+          <div class="field-label">
+            <strong data-i18n="optMemModeTitle">待清理网页驻留方式（默认保留在内存中）</strong>
+            <span data-i18n="optMemModeDesc">你也可以在侧边栏「待清理」顶部随时一键切换这两种模式：</span>
+            <select id="selQuarantineMemoryMode" class="select-input full" style="margin-top:4px; font-weight:600;">
+              <option value="keep-in-memory" data-i18n="optMemOptKeep">🟢 原样保留在内存中（默认 · 点击秒切不重新加载）</option>
+              <option value="discard-to-disk" data-i18n="optMemOptDisk">💾 释放内存并写到磁盘缓存休眠（省内存 · 点击时恢复）</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optQTitleLabel">原生待清理标签组名称</strong>
+              <span data-i18n="optQTitleDesc">自动在组名后附带当前待确认数量，默认保持折叠省空间</span>
+            </div>
+            <input id="txtQuarantineTitle" type="text" class="text-input" style="width:145px;" value="⏳ 待清理" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optQColorLabel">待清理组颜色</strong>
+            </div>
+            <div class="color-dots-row" id="quarantineColorPicker"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optAutoQTitle">超期自动归入“待清理组”</strong>
+              <span data-i18n="optAutoQDesc">后台每 3 分钟巡检一次，关闭后仅在点击“归拢”时手动执行</span>
+            </div>
+            <input id="chkAutoQuarantine" type="checkbox" class="switch-toggle" checked />
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optProtectGrpTitle">🛡 保护已有手动标签组</strong>
+              <span data-i18n="optProtectGrpDesc">日常自动巡检绝不拆散你现有的业务组（AI 专项指令除外且需你人工审批）</span>
+            </div>
+            <input id="chkProtectGroups" type="checkbox" class="switch-toggle" checked />
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optFreezeTitle">🔒 审阅待清理页时锁定原闲置时间</strong>
+              <span data-i18n="optFreezeDesc">点开看一眼确认有没有用时，不把上次打开时间刷新成“刚刚”</span>
+            </div>
+            <input id="chkFreezeReview" type="checkbox" class="switch-toggle" checked />
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optExcludeMediaTitle">排除固定标签页与正在播放音视频的页面</strong>
+            </div>
+            <input id="chkExcludeActiveMedia" type="checkbox" class="switch-toggle" checked />
+          </div>
+        </section>
+
+        <section class="desk-card">
+          <h2>
+            <span data-i18n="optSecRulesTitle">📂 域名自动归类规则（散落页归回现有组）</span>
+            <button id="btnExtractFromGroups" class="icon-btn" data-i18n="optBtnExtractRules" data-i18n-title="optTipExtractRules" title="自动扫描当前已打开的标签组，提取常用域名/端口映射">
+              ✨ 从现有组一键提取
+            </button>
+          </h2>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optAutoJoinTitle">散落标签命中现有组时自动归队</strong>
+              <span data-i18n="optAutoJoinDesc">支持匹配域名、局域网端口（如 :5678）或标题通配符（如 *n8n*）</span>
+            </div>
+            <input id="chkAutoJoinExisting" type="checkbox" class="switch-toggle" checked />
+          </div>
+
+          <div id="domainRulesContainer" class="rules-list"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px 12px; justify-content:space-between; align-items:center;">
+            <button id="btnAddRule" class="icon-btn" data-i18n="optBtnAddRule">+ 添加一条归组规则</button>
+            <span style="font-size:11.5px; color:var(--text-muted);" data-i18n="optRulesLearnHint">提示：插件也会自动学习现有组的专属域名</span>
+          </div>
+        </section>
+
+        <section class="desk-card">
+          <h2>
+            <span data-i18n="optSecExemptTitle">🛡 永久免清理域名 / URL 白名单</span>
+          </h2>
+          <div class="field-label">
+            <span data-i18n="optSecExemptDesc">匹配下方通配符（如 *.company.internal*、*docs.google.com*、localhost:*）的网页将永久豁免自动待清理，无需逐个手动点 📌。</span>
+          </div>
+
+          <div id="exemptDomainsContainer" class="rules-list"></div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px 12px; justify-content:space-between; align-items:center;">
+            <button id="btnAddExemptDomain" type="button" class="icon-btn" data-i18n="optBtnAddExempt">+ 添加免清理白名单</button>
+            <span id="browserShortcutsHint" style="font-size:11.5px; color:var(--text-muted);">
+              ⌨️ Shortcuts: Alt+Shift+T · Alt+Shift+F
+            </span>
+          </div>
+        </section>
+      </div>
+
+      <!-- 右栏：AI 模型自动获取与思考强度 + MCP Server 配置 + 备份导入导出 -->
+      <div style="display:flex; flex-direction:column; gap:18px;">
+        <section class="desk-card">
+          <h2 data-i18n="optSecAiTitle">🧠 AI 模型接入、自动拉取列表与思考强度设置</h2>
+
+          <div class="preset-pills" id="aiPresetButtons">
+            <button type="button" class="icon-btn" data-preset="newapi" data-i18n="optPresetNewapi">OpenAI / New-api 网关</button>
+            <button type="button" class="icon-btn" data-preset="volcengine" data-i18n="optPresetVolc">火山方舟</button>
+            <button type="button" class="icon-btn" data-preset="deepseek" data-i18n="optPresetDeepseek">DeepSeek</button>
+            <button type="button" class="icon-btn" data-preset="ollama" data-i18n="optPresetOllama">本地 Ollama</button>
+          </div>
+
+          <div class="field-label">
+            <strong data-i18n="optBaseUrlLabel">API Base URL</strong>
+            <input id="txtAiBaseUrl" type="url" class="text-input full" data-i18n-placeholder="optBaseUrlPh" placeholder="如 https://api.openai.com/v1 或你的兼容 /v1 地址" />
+          </div>
+
+          <div class="field-label">
+            <strong data-i18n="optApiKeyLabel">API Key（仅保存在本机浏览器存储）</strong>
+            <div style="display:flex; gap:6px;">
+              <input id="txtAiApiKey" type="password" class="text-input full" placeholder="sk-..." />
+              <button id="btnToggleKeyVis" type="button" class="icon-btn" style="flex-shrink:0;" data-i18n="optBtnShowKey">显示</button>
+            </div>
+          </div>
+
+          <div class="field-label">
+            <strong data-i18n="optModelIdLabel">模型 ID（可点右侧自动获取列表点选，也可直接手动输入）</strong>
+            <div style="display:flex; gap:6px;">
+              <input
+                id="txtAiModel"
+                type="text"
+                list="fetchedModelsDatalist"
+                class="text-input full"
+                style="font-family:var(--font-mono);"
+                data-i18n-placeholder="optModelIdPh"
+                placeholder="手动输入模型 ID，或点右侧获取模型列表"
+              />
+              <datalist id="fetchedModelsDatalist"></datalist>
+              <button id="btnFetchModels" type="button" class="tactile-btn btn-primary" style="flex-shrink:0; padding:0 11px;" data-i18n="optBtnFetchModels">
+                🔄 获取模型列表
+              </button>
+            </div>
+          </div>
+
+          <!-- 自动获取到的模型列表可搜索点选面板 -->
+          <div id="modelPickerDrawer" class="model-picker-drawer">
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span id="fetchedModelsCountLabel" style="font-size:11.5px; font-weight:700;"></span>
+              <input id="txtFilterModels" type="search" class="text-input" style="height:26px; font-size:12px; width:170px;" data-i18n-placeholder="optFilterModelsPh" placeholder="过滤模型关键词..." />
+            </div>
+            <div id="modelChipsContainer" class="model-chips-scroll"></div>
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optEffortTitle">自定义思考强度 (Reasoning Effort)</strong>
+              <span data-i18n="optEffortDesc">默认设为「高 (high)」，充分发挥推理模型规划准确度</span>
+            </div>
+            <select id="selReasoningEffort" class="select-input" style="width:205px; font-weight:600;">
+              <option value="high" selected data-i18n="optEffortHigh">高 (high · 默认推荐)</option>
+              <option value="xhigh" data-i18n="optEffortXhigh">极高 (xhigh)</option>
+              <option value="medium" data-i18n="optEffortMedium">中 (medium)</option>
+              <option value="low" data-i18n="optEffortLow">低 (low)</option>
+              <option value="none" data-i18n="optEffortNone">关闭思考 (none)</option>
+              <option value="auto" data-i18n="optEffortAuto">不指定 / 跟随模型默认</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optTimeoutTitle">AI 请求超时上限（秒）</strong>
+              <span data-i18n="optTimeoutDesc">默认 600 秒（10 分钟），严防高思考模型深度推理时被误切断</span>
+            </div>
+            <input id="numAiTimeoutSec" type="number" min="60" max="3600" step="30" class="num-input" value="600" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optMinClusterTitle">本地相似簇最少页面数</strong>
+              <span data-i18n="optMinClusterDesc">未分组页面满足该数量时在「归类」页展示本地聚类卡片</span>
+            </div>
+            <input id="numMinClusterSize" type="number" min="2" max="10" step="1" class="num-input" value="3" />
+          </div>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optAutoClusterTitle">全新相似簇直接在顶部全自动建组</strong>
+              <span data-i18n="optAutoClusterDesc">默认关闭（仅在侧边栏推送归类卡片）</span>
+            </div>
+            <input id="chkAutoCreateClusters" type="checkbox" class="switch-toggle" />
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+            <button id="btnSaveAllSettings" class="tactile-btn btn-keep" style="flex:1.3; min-width:130px; padding:9px 14px;" data-i18n="optBtnSaveAll">
+              ✓ 保存全部设置
+            </button>
+            <button id="btnTestAiConn" type="button" class="tactile-btn" style="flex:1; min-width:120px; padding:9px 12px;" data-i18n="optBtnTestAi">
+              🔌 测试 AI 连接
+            </button>
+          </div>
+
+          <div id="aiTestResultBox" class="status-box"></div>
+        </section>
+
+        <!-- 外部 AI 的标准 MCP 工具接入配置卡片 -->
+        <section class="desk-card">
+          <h2>
+            <span data-i18n="optSecMcpTitle">🔌 作为 MCP 工具提供给外部 AI 使用</span>
+            <span id="optMcpConnBadge" class="tag-mini" data-i18n="optMcpChecking">检测中</span>
+          </h2>
+
+          <div class="field-row">
+            <div class="field-label">
+              <strong data-i18n="optEnableMcpTitle">启用本地 MCP WebSocket 桥接 (127.0.0.1:17321)</strong>
+              <span data-i18n="optEnableMcpDesc">默认按需开启（也可在侧边栏点「🔌 MCP」一键连接）；内置健康预检与断路器，服务未启动时绝不后台重连报错。</span>
+            </div>
+            <input id="chkEnableMcpBridge" type="checkbox" class="switch-toggle" />
+          </div>
+
+          <pre id="mcpConfigJsonPre" class="mcp-code-pre">{
+  "mcpServers": {
+    "tabpulse": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "tabpulse-mcp"
+      ]
+    }
+  }
+}</pre>
+
+          <button id="btnCopyMcpConfig" type="button" class="tactile-btn" data-i18n="optBtnCopyMcp">
+            📋 一键复制 MCP Server 配置 JSON
+          </button>
+        </section>
+
+        <section class="desk-card">
+          <h2 data-i18n="optSecBackupTitle">📦 暂存箱、快照与规则备份 / 恢复</h2>
+          <div class="field-label">
+            <span id="backupSummaryText"></span>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px;">
+            <button id="btnExportBackup" type="button" class="tactile-btn" style="flex:1; min-width:130px;" data-i18n="optBtnExport">
+              📤 导出备份 JSON
+            </button>
+            <button id="btnImportBackup" type="button" class="tactile-btn" style="flex:1; min-width:130px;" data-i18n="optBtnImport">
+              📥 导入恢复 JSON
+            </button>
+            <input id="fileImportInput" type="file" accept="application/json,.json" style="display:none;" />
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="toast-banner"></div>
+  <script type="module" src="./options.js"></script>
+</body>
+</html>
