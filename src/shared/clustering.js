@@ -420,9 +420,10 @@ function deriveClusterLabel(features, lang = 'zh-CN') {
 
   if (hostSet.size === 1) {
     const onlyHost = [...hostSet][0].replace(/^www\./, '');
-    const shortName = onlyHost.split('.')[0] || onlyHost;
+    const isIpOrLocal = /^((\d{1,3}\.){3}\d{1,3}|localhost)(:\d+)?$/i.test(onlyHost);
+    const shortName = isIpOrLocal ? onlyHost : (onlyHost.split('.')[0] || onlyHost);
     return {
-      suggestedTitle: shortName.slice(0, 12),
+      suggestedTitle: shortName.slice(0, 15),
       categoryBadge: isEn ? 'Same Domain' : '同域名聚合',
       topKeywords: [onlyHost]
     };

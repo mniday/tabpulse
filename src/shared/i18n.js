@@ -686,7 +686,7 @@ export const MESSAGES = {
     optNormalHoursTitle: 'Normal Loose Tab Idle Threshold (hours)',
     optNormalHoursDesc: 'Ungrouped tabs untouched longer than this move into Quarantine',
     optSearchHoursTitle: 'Search Results Short Cycle (hours)',
-    optSearchHoursDesc: 'One-off search pages on Google / Bing / Baidu / GitHub / Zhihu',
+    optSearchHoursDesc: 'One-off search pages on Google / Bing / DuckDuckGo / GitHub / StackOverflow',
     optUndoDaysTitle: '↩ Undo Ledger Retention (days)',
     optUndoDaysDesc: 'Keep snapshots of every AI & manual action for independent 1-click undo',
     optMemModeTitle: 'Quarantine Memory Residency (Default: Keep in RAM)',

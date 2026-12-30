@@ -24,6 +24,30 @@
 
 ---
 
+## 🖼️ 真实界面预览（默认「温润纸感」主题）
+
+<table>
+  <tr>
+    <th width="33.3%">🗂 待清理 6 层智能分类 &amp; <code>[X / S / D]</code> 审阅</th>
+    <th width="33.3%">📂 跨窗口秒搜、相似归类 &amp; 受保护组</th>
+    <th width="33.3%">🤖 GFM 表格审批单 &amp; 就地对话微调</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="./docs/screenshots/review-zh.png" alt="TabPulse 待清理智能分类与审阅台" /></td>
+    <td valign="top"><img src="./docs/screenshots/organize-zh.png" alt="TabPulse 归类与跨窗口搜索" /></td>
+    <td valign="top"><img src="./docs/screenshots/ai-agent-zh.png" alt="TabPulse AI 操控审批单与原地微调" /></td>
+  </tr>
+</table>
+
+<details>
+  <summary><strong>⚙️ 点击展开查看：宽屏规则、永久免清理白名单与 AI / MCP 设置中心</strong></summary>
+  <p align="center">
+    <img src="./docs/screenshots/options-zh.png" alt="TabPulse 规则与 AI / MCP 设置中心" width="94%" />
+  </p>
+</details>
+
+---
+
 ## ✨ 与市面主流同类产品的差异对比
 
 | 对比维度 | Tab Wrangler / Auto Tab Discard | OneTab / 会话管理类 | 开源 AI 分组插件 (`TabPilot` 等) | Browser MCP 桥接类 | **TabPulse (v2.0)** |

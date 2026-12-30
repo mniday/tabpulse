@@ -12,7 +12,7 @@
   <img src="https://img.shields.io/badge/License-Apache_2.0_%2B_Commons_Clause-B45309" alt="Apache-2.0 + Commons Clause" />
 </p>
 
-**TabPulse** is a zero-telemetry, zero-build Manifest V3 browser extension for **Google Chrome** and **Microsoft Edge** designed for heavy multi-tab users. It tracks how long each tab has gone untouched across browser restarts, gently corrals overdue loose tabs into a collapsed native `⏳ 待清理 (Quarantine)` tab group (categorized by topic/domain!), lets you review them with keyboard shortcuts without resetting their idle timers on peek, and connects a full-featured **Human-in-the-Loop AI Tab Agent & standard MCP Server** with a **7-day per-operation independent undo ledger**.
+**TabPulse** is a zero-telemetry, zero-build Manifest V3 browser extension for **Google Chrome** and **Microsoft Edge** designed for heavy multi-tab users. It tracks how long each tab has gone untouched across browser restarts, gently corrals overdue loose tabs into a collapsed native `⏳ Quarantine` tab group (categorized by topic/domain!), lets you review them with keyboard shortcuts without resetting their idle timers on peek, and connects a full-featured **Human-in-the-Loop AI Tab Agent & standard MCP Server** with a **7-day per-operation independent undo ledger**.
 
 ---
 
@@ -21,6 +21,30 @@
 > I naturally like keeping dozens—often well over a hundred—tabs open in my browser without closing them, thinking *"I might need this again in a bit."* Over time, though, the tab strip gets so crowded that finding anything becomes painful, yet nuking everything with a single button feels awful.
 >
 > That's why I built **TabPulse**: instead of forcefully closing old tabs behind your back, it gently sweeps long-untouched pages into a collapsed Quarantine group, automatically clusters related pages together so you can handle them in batches, and locks the idle timer when you peek at a page to check if you still need it. On top of that, I wired in full AI and MCP control—so whenever you have an idea for reorganizing your tabs, you can just tell the AI in plain language, review or tweak its proposed plan item-by-item before anything runs, and undo any single operation within 7 days.
+
+---
+
+## 🖼️ UI Preview (Warm Paper Theme)
+
+<table>
+  <tr>
+    <th width="33.3%">🗂 Categorized Quarantine &amp; <code>[X / S / D]</code> Review</th>
+    <th width="33.3%">📂 Cross-Window Search, Clusters &amp; Protected Groups</th>
+    <th width="33.3%">🤖 Human-Approved AI Agent &amp; In-Card Revision</th>
+  </tr>
+  <tr>
+    <td valign="top"><img src="./docs/screenshots/review-en.png" alt="TabPulse Categorized Quarantine Review" /></td>
+    <td valign="top"><img src="./docs/screenshots/organize-en.png" alt="TabPulse Organize & Cross-Window Search" /></td>
+    <td valign="top"><img src="./docs/screenshots/ai-agent-en.png" alt="TabPulse Human-Approved AI Agent" /></td>
+  </tr>
+</table>
+
+<details>
+  <summary><strong>⚙️ Click to view Rules, Domain Whitelist &amp; AI / MCP Settings Center</strong></summary>
+  <p align="center">
+    <img src="./docs/screenshots/options-en.png" alt="TabPulse Settings Center" width="94%" />
+  </p>
+</details>
 
 ---
 
