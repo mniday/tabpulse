@@ -2,6 +2,8 @@
  * TabPulse 标签管家 - 全局常量与默认配置 (v1.2)
  */
 
+export const GITHUB_REPO_URL = 'https://github.com/mniday/tabpulse';
+
 export const HEAT_THRESHOLDS_MS = {
   FRESH_MAX: 2 * 3600 * 1000,       // < 2h: 新鲜 (青/鼠尾草绿)
   WARM_MAX: 24 * 3600 * 1000,       // 2h ~ 24h: 温和 (芥末黄)

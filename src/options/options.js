@@ -706,6 +706,11 @@ function bindOptionsEvents() {
 }
 
 async function initOptions() {
+  const verBadge = document.getElementById('optExtVersionBadge');
+  if (verBadge && typeof chrome !== 'undefined' && chrome.runtime?.getManifest) {
+    const ver = chrome.runtime.getManifest()?.version;
+    if (ver) verBadge.textContent = `v${ver}`;
+  }
   bindOptionsEvents();
   try {
     const resp = await sendRpc('GET_SETTINGS_STATE');

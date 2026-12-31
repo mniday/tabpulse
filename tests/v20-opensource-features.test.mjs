@@ -146,6 +146,7 @@ test('v2.0 补齐3：Chrome / Edge 双栖清单、最小按需权限、官方多
   // 2. manifest.json Chrome / Edge 双栖清单、页内快捷键桥接与全局命令校验
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
   assert.equal(manifest.manifest_version, 3);
+  assert.equal(manifest.homepage_url, 'https://github.com/mniday/tabpulse');
   assert.equal(manifest.minimum_chrome_version, '116');
   assert.equal(manifest.default_locale, 'zh_CN');
   assert.ok(manifest.permissions.includes('scripting'));
@@ -358,4 +359,9 @@ test('v2.0.1 修复校验：英文模式 (en) 100% 零中文 UI 残留 + 审阅�
   const swJs = fs.readFileSync(path.join(ROOT, 'src/background/service-worker.js'), 'utf8');
   assert.match(swJs, /activateNextInBrowser\s*=\s*true/);
   assert.match(swJs, /WEBPAGE_REVIEW_HOTKEY/);
+
+  // 5. 校验设置中心页面包含跳转到 GitHub 项目主页的安全外链
+  const optHtml = fs.readFileSync(path.join(ROOT, 'src/options/options.html'), 'utf8');
+  assert.match(optHtml, /href="https:\/\/github\.com\/mniday\/tabpulse"/);
+  assert.match(optHtml, /rel="noopener noreferrer"/);
 });

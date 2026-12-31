@@ -400,7 +400,14 @@ export const MESSAGES = {
     optToastMcpCopyManual: '请手动选中上方代码块复制',
     optToastBackupExported: '📤 已导出 JSON 备份文件',
     optToastBackupImported: '📥 已成功导入设置、{stash} 条暂存网页与 {snaps} 份整窗快照',
-    optToastImportFailed: '导入失败：{err}'
+    optToastImportFailed: '导入失败：{err}',
+    optGithubLinkTop: 'GitHub 项目主页',
+    optGithubLinkTip: '在新标签页打开 TabPulse GitHub 开源仓库 (github.com/mniday/tabpulse)',
+    optAboutRepoTitle: '开源仓库与项目主页 (mniday/tabpulse)',
+    optAboutRepoDesc: '查看最新文档、源码与更新日志，或在 GitHub 提交建议与问题反馈（Apache-2.0 + Commons Clause v1.0）。',
+    optBtnGithubRepo: 'GitHub 仓库主页 ↗',
+    optBtnGithubReleases: '版本更新 Releases ↗',
+    optBtnGithubIssues: '问题反馈 Issues ↗'
   },
 
   en: {
@@ -799,7 +806,14 @@ export const MESSAGES = {
     optToastMcpCopyManual: 'Please select the code block above and copy manually',
     optToastBackupExported: '📤 Exported JSON backup file',
     optToastBackupImported: '📥 Imported settings, {stash} saved tabs & {snaps} window snapshots',
-    optToastImportFailed: 'Import failed: {err}'
+    optToastImportFailed: 'Import failed: {err}',
+    optGithubLinkTop: 'GitHub Repo',
+    optGithubLinkTip: 'Open TabPulse GitHub repository in a new tab (github.com/mniday/tabpulse)',
+    optAboutRepoTitle: 'Open-Source Repository & Project Home (mniday/tabpulse)',
+    optAboutRepoDesc: 'Browse documentation, source code, and changelogs, or report issues on GitHub (Apache-2.0 + Commons Clause v1.0).',
+    optBtnGithubRepo: 'GitHub Repository ↗',
+    optBtnGithubReleases: 'Releases ↗',
+    optBtnGithubIssues: 'Report Issue ↗'
   }
 };
 
